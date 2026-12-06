@@ -148,7 +148,9 @@ func TestLogService_ListWithPagination_EarlyStop(t *testing.T) {
 
 	c := newTestClient(t, mux)
 
-	for range c.Log.ListWithPagination(t.Context(), sonarr.WithLogPageSize(2)) {
+	for _, err := range c.Log.ListWithPagination(t.Context(), sonarr.WithLogPageSize(2)) {
+		require.NoError(t, err)
+
 		break // stop after first page
 	}
 

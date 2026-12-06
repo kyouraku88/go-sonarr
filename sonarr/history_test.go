@@ -166,7 +166,9 @@ func TestHistoryService_ListWithPagination_EarlyStop(t *testing.T) {
 
 	c := newTestClient(t, mux)
 
-	for range c.History.ListWithPagination(t.Context(), sonarr.WithHistoryPageSize(2)) {
+	for _, err := range c.History.ListWithPagination(t.Context(), sonarr.WithHistoryPageSize(2)) {
+		require.NoError(t, err)
+
 		break // stop after first page
 	}
 

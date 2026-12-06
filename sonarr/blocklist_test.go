@@ -150,7 +150,9 @@ func TestBlocklistService_ListWithPagination_EarlyStop(t *testing.T) {
 
 	c := newTestClient(t, mux)
 
-	for range c.Blocklist.ListWithPagination(t.Context(), sonarr.WithBlocklistPageSize(2)) {
+	for _, err := range c.Blocklist.ListWithPagination(t.Context(), sonarr.WithBlocklistPageSize(2)) {
+		require.NoError(t, err)
+
 		break // stop after first page
 	}
 
